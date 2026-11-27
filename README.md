@@ -105,4 +105,3 @@ GitHub repository URL: [Jawahr12/Diabetic](https://github.com/Jawahr12/Diabetic)
 ## AI use declaration
 
 - ChatGPT: assistance with Python code development, debugging, model export, Streamlit implementation and README scaffolding.
-- Team members should verify this declaration against their actual AI usage and the course policy before submission.
