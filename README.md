@@ -5,15 +5,15 @@
 - Course: CDS 4003 — Data Science for Business Application
 - Business problem: identifying diabetic patients at risk of early hospital readmission to support discharge planning and follow-up.
 - Task: binary classification (`readmit_30d`), where 1 indicates readmission in less than 30 days and 0 indicates otherwise.
-- Status: stages 1–6 documented; Streamlit deployment pending.
+- Status: All seven stages completed; Streamlit application deployed.
 
 ## Team members
 
 | Member | Role and contribution |
 |---|---|
-| Bashayer Matar | TODO: confirm actual contribution |
-| Jawahr Ali | TODO: confirm actual contribution |
-| Abdalla Sultan | TODO: confirm actual contribution |
+| Bashayer Matar | Stages 4, 5 and 6: EDA and feature engineering, model development, hyperparameter tuning and evaluation |
+| Jawahr Ali | Stages 1, 2, 3 and 7: business problem, dataset selection, data understanding and cleaning, deployment |
+| Abdalla Sultan | Stages 5 and 7: model development and deployment; README documentation |
 
 ## Dataset
 
@@ -33,7 +33,7 @@
 4. Exploratory data analysis and feature engineering
 5. Model selection and development
 6. Hyperparameter tuning and evaluation
-7. Deployment (pending)
+7. Deployment (completed)
 
 ## Models and results
 
@@ -62,19 +62,20 @@ Educational prototype only; not validated for clinical use. Historical US hospit
 ├── DataScience.ipynb
 ├── diabetic_data.csv
 ├── diabetic_data_cleaned_v2.csv
-├── requirements.txt          # planned
-├── readmission_model.pkl      # export in progress
-└── app.py                    # planned
+├── requirements.txt
+├── readmission_model.pkl
+└── app.py
 ```
 
-The notebook and CSV files are kept together to match the notebook's relative file paths. Update this tree if the repository is reorganized.
+The notebook and CSV files are kept together to match the notebook's relative file paths.
 
 ## Running the notebook locally
 
 Clone the repository, open a terminal in its root directory, and install the dependencies:
 
 ```bash
-python -m pip install pandas numpy matplotlib seaborn scikit-learn joblib jupyter streamlit
+python -m pip install -r requirements.txt
+python -m pip install matplotlib seaborn jupyter
 jupyter notebook
 ```
 
@@ -85,23 +86,23 @@ import joblib
 joblib.dump(FINAL_TUNED_MODEL, "readmission_model.pkl")
 ```
 
-TODO: create `requirements.txt` with verified dependency versions, especially the scikit-learn version used to train and export the model. Once available, install with `python -m pip install -r requirements.txt`.
+The local development environment used Python 3.14.5. Deployment dependencies are pinned in `requirements.txt`: pandas 3.0.6, numpy 2.5.3, scikit-learn 1.9.1, joblib 1.6.0, streamlit 1.67.0 and scipy 1.18.1.
 
 ## Streamlit application
 
-Status: not yet implemented.
+Status: deployed on Streamlit Community Cloud using Python 3.14. The application loads the saved Gradient Boosting pipeline, accepts patient inputs, calculates engineered features and displays a predicted class and model-estimated probability. Use fictional inputs only.
 
-Planned local launch command (after `app.py` and the model file are ready):
+Local launch command (from the repository root after installing dependencies):
 
 ```bash
 python -m streamlit run app.py
 ```
 
-Live application URL: TODO — add after successful Streamlit Community Cloud deployment.
+Live application URL: [Open Streamlit application](https://diabetic-aj9prnxphprjywwovkldbp.streamlit.app)
 
-GitHub repository URL: TODO — add actual repository URL.
+GitHub repository URL: [Jawahr12/Diabetic](https://github.com/Jawahr12/Diabetic)
 
 ## AI use declaration
 
-- ChatGPT: assistance with deployment planning, model export code and preparation of this README scaffold.
-- TODO: team members must document all other actual AI-assisted coding activities and verify this declaration against the course policy. Replace scaffold wording with your own verified documentation before submission where required.
+- ChatGPT: assistance with Python code development, debugging, model export, Streamlit implementation and README scaffolding.
+- Team members should verify this declaration against their actual AI usage and the course policy before submission.
